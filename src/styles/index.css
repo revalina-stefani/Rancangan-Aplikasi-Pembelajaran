@@ -1,54 +1,64 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Design token — docs/DESIGN.md §2.1 (format "R G B" agar bisa dipakai dengan opacity Tailwind) */
+/* Tema ceria NalarKu */
 :root {
-  --bg: 250 250 247;          /* #FAFAF7 */
-  --surface: 255 255 255;     /* #FFFFFF */
-  --line: 228 230 236;
-  --text: 30 36 48;           /* #1E2430 */
-  --text-muted: 91 100 117;   /* #5B6475 */
-  --primary: 47 91 234;       /* #2F5BEA */
-  --primary-soft: 220 230 255;/* #DCE6FF */
-  --success: 31 138 91;       /* #1F8A5B */
-  --attention: 180 87 15;     /* #B4570F */
-  color-scheme: light;
-}
+  --bg: 255 248 235;
+  --surface: 255 255 255;
+  --line: 244 218 190;
+  --text: 55 48 70;
+  --text-muted: 112 103 123;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: 22 24 29;
-    --surface: 31 34 41;
-    --line: 52 56 66;
-    --text: 232 234 240;
-    --text-muted: 160 167 180;
-    --primary: 124 155 255;
-    --primary-soft: 40 52 92;
-    --success: 76 195 138;
-    --attention: 240 163 94;
-    color-scheme: dark;
-  }
+  --primary: 124 92 220;
+  --primary-soft: 235 226 255;
+  --success: 42 157 111;
+  --attention: 232 145 48;
+
+  color-scheme: light;
 }
 
 html {
   -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
 }
 
 body {
   @apply bg-bg text-ink font-sans text-base antialiased;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: #fff8eb;
+}
+
+button {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
 }
 
 :focus-visible {
   outline: 3px solid rgb(var(--primary));
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+/* Kartu materi */
+.bg-surface {
+  border-radius: 20px;
+}
+
+/* Tampilan layar kecil */
+textarea,
+input {
+  max-width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0ms !important;
     animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }

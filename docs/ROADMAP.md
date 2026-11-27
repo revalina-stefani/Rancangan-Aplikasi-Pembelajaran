@@ -16,16 +16,19 @@ Perkiraan waktu: ±8 minggu kerja paruh waktu. Sesuaikan dengan jadwal kuliah.
 - [ ] Konsultasi dengan dosen pembimbing
 
 ## Fase 1 — Fondasi (Minggu 2)
-- [x] Scaffold Vite + React + TS + Tailwind (file dibuat; menunggu Node.js untuk `npm install` & uji jalan)
+- [x] Scaffold Vite + React + TS + Tailwind (build produksi berhasil)
 - [x] Pasang design token (warna terang/gelap, tipografi) dari DESIGN.md
 - [x] Routing dan layout dasar mobile-first
 - [x] Halaman Peta Materi Bentuk Akar (F1)
-- [ ] Sesuaikan `src/content/topics.ts` dengan 6 subtopik MVP (PRD v1.0 §5); scaffold lama masih memakai 7 subtopik
+- [x] Sesuaikan `src/content/topics.ts` dengan 6 subtopik MVP (PRD v1.0 §5)
 - [ ] Skema konten (Zod) + content loader
 - [ ] Deploy awal ke Vercel/Netlify
 
 ## Fase 2 — Inti Pembelajaran (Minggu 3–4)
 - [ ] `lib/radical.ts` + unit test (faktor, kuadrat sempurna terbesar, sederhanakan)
+- [x] Pemeriksa jawaban lokal faktor/akar, termasuk konteks sisi persegi dan seluruh langkah √20 tanpa AI, dengan tes regresi
+- [x] Integrasi backend tutor: DeepSeek terkonfigurasi dengan fallback Ollama lokal
+- [x] Proxy API Vite untuk penggunaan backend pada mode pengembangan
 - [ ] Kartu Mikro (F2)
 - [ ] Contoh Soal StepReveal (F3)
 - [ ] RadicalInput + Answer Checker + deteksi M1–M3

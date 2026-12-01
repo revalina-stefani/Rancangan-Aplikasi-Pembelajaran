@@ -1,0 +1,18 @@
+{
+  "name": "NalarKu — Belajar Bentuk Akar",
+  "short_name": "NalarKu",
+  "description": "Belajar Bentuk Akar langkah demi langkah bersama Si Akar, untuk siswa SMP kelas VIII.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF3",
+  "theme_color": "#7C3AED",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

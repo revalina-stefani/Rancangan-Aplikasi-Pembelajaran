@@ -1,0 +1,20 @@
+# Pengaturan hosting di Render (https://render.com) — paket gratis.
+# Satu layanan menyajikan tampilan web + API Asisten Belajar.
+# API key TIDAK ditulis di sini: diisi lewat dashboard Render (sync: false).
+services:
+  - type: web
+    name: nalarku
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DEEPSEEK_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: DEEPSEEK_MODEL
+        value: google/gemma-4-31b-it:free
+      - key: CHAT_RATE_LIMIT_PER_MINUTE
+        value: "15"

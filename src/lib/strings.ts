@@ -2,6 +2,7 @@
 export const STR = {
   appName: 'NalarKu',
   mapHeading: 'Peta Materi',
+  mapGreeting: 'Halo, Penjelajah Akar! Aku Si Akar. Yuk selesaikan setiap pos dan kumpulkan bintangnya.',
   progressOf: (done: number, total: number) => `${done} dari ${total} selesai`,
   status: {
     notStarted: 'Belum dimulai',
@@ -18,4 +19,34 @@ export const STR = {
   detailPlaceholder: 'Materi untuk subtopik ini sedang disiapkan. Nantinya penjelasan, contoh soal, dan latihan akan muncul di sini.',
   notFound: 'Halaman tidak ditemukan.',
   backToMap: 'Kembali ke Peta Materi',
+  tutor: {
+    title: 'Si Akar · Asisten Belajar',
+    intro: 'Aku tidak memberi jawaban langsung, tapi menemanimu berpikir langkah demi langkah.',
+    fallbackOpening: 'Halo! Sebelum mengerjakan soal, ceritakan dulu: apa yang sudah kamu ketahui tentang materi ini?',
+    phases: {
+      1: { short: 'Pemanasan berpikir', formal: 'Fase 1 RMT: Pengembangan Fungsi Kognitif' },
+      2: { short: 'Bangun konsep', formal: 'Fase 2 RMT: Pembelajaran Konten sebagai Proses' },
+      3: { short: 'Latihan & refleksi', formal: 'Fase 3 RMT: Praktik Konstruksi Kognitif-Konseptual' },
+    },
+    hintLevels: ['Belum ada petunjuk', 'Petunjuk: arah', 'Petunjuk: langkah', 'Petunjuk: contoh serupa', 'Pembahasan terpandu'],
+    loadQuestion: 'Seberapa berat soal ini untukmu sekarang?',
+    loadLabels: ['Sangat ringan', 'Ringan', 'Sedang', 'Berat', 'Sangat berat'],
+    loadChange: 'Ubah',
+    loadValue: (value: number, label: string) => `Beban: ${value}/5 (${label})`,
+    difficulty: {
+      konsep: 'Kesulitan: memahami konsep',
+      prosedur: 'Kesulitan: langkah/prosedur',
+      konteks: 'Kesulitan: memahami soal cerita',
+      'tidak-ada': '',
+    },
+    inputLabel: 'Tulis jawaban atau pertanyaanmu',
+    inputPlaceholder: 'Contoh: faktor kuadratnya 4, benar?',
+    send: 'Kirim',
+    sending: 'Asisten sedang berpikir...',
+    askHint: 'Aku bingung, minta petunjuk',
+    hintMessage: 'Aku masih bingung. Boleh minta petunjuk?',
+    offlineMode: 'Mode lokal: AI sedang tidak tersedia, tutor bawaan tetap membimbing.',
+    you: 'Kamu',
+    assistant: 'Asisten',
+  },
 } as const;

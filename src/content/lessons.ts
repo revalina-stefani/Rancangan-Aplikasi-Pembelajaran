@@ -29,7 +29,7 @@ export const LESSONS: Record<string, Lesson> = {
       { title: "Akar dari perkalian", body: "Untuk bilangan tidak negatif, √(a × b) = √a × √b." },
       { title: "Gunakan sifatnya", body: "Karena 20 = 4 × 5, maka √20 = √4 × √5. Sifat ini membantu menyederhanakan akar." },
     ],
-    question: "Tuliskan √20 sebagai perkalian akar dengan menggunakan faktor kuadrat sempurna terbesar.",
+    question: "Tuliskan √45 sebagai perkalian akar dengan menggunakan faktor kuadrat sempurna terbesar.",
   },
   "faktor-kuadrat-sempurna": {
     cards: [
@@ -37,7 +37,7 @@ export const LESSONS: Record<string, Lesson> = {
       { title: "Saring kuadrat sempurna", body: "Dari faktor 20, bilangan 1 dan 4 adalah kuadrat sempurna. Faktor kuadrat terbesar selain 1 adalah 4." },
       { title: "Pilih yang terbesar", body: "Untuk 72, faktor kuadrat sempurnanya adalah 4, 9, dan 36. Pilih 36 agar penyederhanaan lebih singkat." },
     ],
-    question: "Faktor kuadrat sempurna terbesar dari 72 adalah berapa?",
+    question: "Faktor kuadrat sempurna terbesar dari 48 adalah berapa?",
     factorNumber: 72,
   },
   "menyederhanakan-akar": {
@@ -46,21 +46,21 @@ export const LESSONS: Record<string, Lesson> = {
       { title: "Langkah 2: pisahkan akar", body: "Gunakan sifat perkalian: √72 = √36 × √2." },
       { title: "Langkah 3: keluarkan akarnya", body: "√36 = 6, jadi bentuknya 6√2. Isi akar 2 tidak punya faktor kuadrat sempurna lagi." },
     ],
-    question: "Sederhanakan √72 dengan mencari faktor kuadrat sempurna terbesar.",
+    question: "Sederhanakan √48 dengan mencari faktor kuadrat sempurna terbesar.",
     exampleSteps: [
-      "Faktor kuadrat sempurna terbesar yang membagi 72 adalah 36.",
+      "Contoh √72: faktor kuadrat sempurna terbesar yang membagi 72 adalah 36.",
       "Tulis √72 = √36 × √2.",
-      "Isi langkah terakhir: √36 = [bilangan berapa]?",
+      "√36 = 6, jadi √72 = 6√2. Sekarang lakukan langkah yang sama untuk √48.",
     ],
     factorNumber: 72,
   },
   "soal-cerita": {
     cards: [
-      { title: "Pahami", body: "Sebuah taman persegi memiliki luas 72 m². Yang diketahui adalah luasnya; yang ditanya panjang sisi taman." },
-      { title: "Rumuskan", body: "Luas persegi = sisi × sisi. Jadi, sisi = √luas = √72 m." },
-      { title: "Hitung dan tafsirkan", body: "Sederhanakan √72. Panjang sisi harus dalam meter dan nilainya sedikit lebih dari 8 m, karena 8² = 64." },
+      { title: "Pahami", body: "Sebuah kebun persegi memiliki luas 48 m². Yang diketahui adalah luasnya; yang ditanya panjang sisi kebun." },
+      { title: "Rumuskan", body: "Luas persegi = sisi × sisi. Jadi, sisi = √luas = √48 m." },
+      { title: "Hitung dan tafsirkan", body: "Sederhanakan √48. Panjang sisi harus dalam meter dan nilainya sedikit kurang dari 7 m, karena 7² = 49." },
     ],
-    question: "Sebuah taman berbentuk persegi memiliki luas 72 m². Tentukan panjang sisi taman dalam bentuk akar paling sederhana.",
+    question: "Kebun sekolah berbentuk persegi memiliki luas 48 m² dan dirawat bersama oleh tiap kelas. Tentukan panjang sisi kebun dalam bentuk akar paling sederhana.",
     storyProblem: true,
   },
 };

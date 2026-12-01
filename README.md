@@ -52,6 +52,22 @@ Vite · React 18 · TypeScript · Tailwind CSS · KaTeX · vite-plugin-pwa · In
 
 ```bash
 npm install      # instal dependensi
-npm run dev      # server pengembangan
+npm run server   # backend + Asisten Belajar (port 3001)
+npm run dev      # frontend (terminal lain), buka http://localhost:5173
 npm run build    # build produksi
+npm run test     # unit test
 ```
+
+## Menayangkan di Internet & Memasang di HP
+
+Aplikasi ini adalah **PWA**: bisa dibuka di browser laptop/HP dan dipasang ke layar utama HP seperti aplikasi asli. Satu server (`npm start`) menyajikan tampilan web dan API sekaligus. Panduan menayangkan gratis di Render ada di [docs/DEPLOY.md](docs/DEPLOY.md).
+
+## Asisten Belajar (DeepSeek + RMT)
+
+Chatbot yang membimbing proses berpikir siswa menurut model **Rigorous Mathematical Thinking** dengan pengelolaan **Cognitive Load**. Penjelasan lengkapnya ada di [docs/AI-RMT.md](docs/AI-RMT.md).
+
+1. Salin `.env.example` menjadi `.env`.
+2. Isi `DEEPSEEK_API_KEY`. Untuk opsi gratis, buat key di OpenRouter dan pilih model DeepSeek berakhiran `:free`.
+3. Jalankan `npm run server`. Log akan menampilkan apakah AI aktif.
+
+API key hanya disimpan di `.env` backend dan **tidak pernah** di-commit atau dikirim ke frontend. Tanpa API key, asisten tetap berjalan dengan tutor lokal.

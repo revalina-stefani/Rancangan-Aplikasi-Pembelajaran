@@ -1,11 +1,24 @@
-
-import "dotenv/config";
+import dotenv from "dotenv";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
 import { checkLocalMathAnswer } from "./math.js";
+import { configWarnings, getAiConfig } from "./ai.js";
+import { handleChat, openingMessage } from "./tutorChat.js";
+
+// .env selalu dibaca dari folder root proyek (bukan dari frontend).
+dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
+const aiConfig = getAiConfig();
+
+// Di hosting (Render, dll.) permintaan lewat proxy; tanpa ini semua
+// pengguna terhitung satu IP dan pembatas pesan berlaku bersama.
+if (process.env.RENDER || process.env.TRUST_PROXY) {
+  app.set("trust proxy", 1);
+}
 
 const allowedOrigins = (process.env.CORS_ORIGINS ||
   "http://localhost:5173,http://127.0.0.1:5173")
@@ -17,31 +30,27 @@ app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: "20kb" }));
 
 // ==================================================
-// LANDASAN PEDAGOGIS NALAR KU
+// PEMBATAS PERMINTAAN (melindungi kuota API key gratis)
 // ==================================================
 
-const pedagogy = `
-Anda adalah tutor matematika NalarKu untuk siswa SMP kelas VIII.
-Materi utama: Bentuk Akar.
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX = Number(process.env.CHAT_RATE_LIMIT_PER_MINUTE || 15);
+const rateBuckets = new Map();
 
-PEDOMAN:
-1. Gunakan bahasa Indonesia sederhana.
-2. Jangan langsung memberikan jawaban akhir.
-3. Bimbing siswa menemukan jawaban sendiri.
-4. Berikan satu petunjuk pada satu waktu.
-5. Kenali kesalahan:
-   M1: belum memilih faktor kuadrat sempurna terbesar.
-   M2: salah mengeluarkan faktor dari akar.
-   M3: mengeluarkan bilangan kuadrat, bukan akarnya.
-6. Terapkan literasi matematis:
-   Pahami, Rumuskan, Hitung, Tafsirkan.
-7. Cognitive Load:
-   Intrinsic: sesuaikan kesulitan.
-   Extraneous: hindari penjelasan berlebihan.
-   Germane: dorong siswa memahami proses.
-8. Untuk soal cerita, hubungkan konteks,
-   model matematika, dan bentuk formal.
-`;
+function rateLimited(ip) {
+  const now = Date.now();
+  const bucket = rateBuckets.get(ip);
+  if (!bucket || now > bucket.resetAt) {
+    rateBuckets.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    if (rateBuckets.size > 5000) rateBuckets.clear();
+    return false;
+  }
+  bucket.count += 1;
+  return bucket.count > RATE_MAX;
+}
+
+// Landasan pedagogis (RMT + Cognitive Load) ada di ./rmt.js
+// dan kunci per subtopik ada di ./lessonKeys.js.
 
 
 // ==================================================
@@ -179,13 +188,41 @@ function offlineTutorResponse() {
 // ==================================================
 
 app.get("/api/health", (_req, res) => {
+  // Tidak pernah mengirim API key; hanya status konfigurasinya.
   res.json({
     status: "ok",
     service: "NalarKu AI",
-    provider: "local",
-    model: "Tutor Matematika Lokal",
-    mode: "offline"
+    provider: aiConfig.enabled ? aiConfig.provider : "local",
+    model: aiConfig.enabled ? aiConfig.model : "Tutor Matematika Lokal",
+    mode: aiConfig.enabled ? "ai" : "offline"
   });
+});
+
+
+// ==================================================
+// ASISTEN BELAJAR (RMT + COGNITIVE LOAD)
+// ==================================================
+
+app.get("/api/chat/start", (req, res) => {
+  const opening = openingMessage(String(req.query.topicId || ""));
+  if (!opening) {
+    return res.status(404).json({ error: "Subtopik tidak dikenal." });
+  }
+  return res.json(opening);
+});
+
+app.post("/api/chat", async (req, res, next) => {
+  if (rateLimited(req.ip || "unknown")) {
+    return res.status(429).json({
+      error: "Terlalu banyak pesan dalam satu menit. Istirahat sebentar, lalu coba lagi."
+    });
+  }
+  try {
+    const result = await handleChat(req.body, { aiConfig });
+    return res.status(result.status).json(result.body);
+  } catch (error) {
+    return next(error);
+  }
 });
 
 
@@ -351,6 +388,36 @@ app.use("/api", (_req, res) => {
 
 
 // ==================================================
+// TAMPILAN WEB (hasil "npm run build" di folder dist)
+// --------------------------------------------------
+// Satu server menyajikan aplikasi web + API, sehingga cukup
+// satu alamat internet untuk dibuka di laptop maupun HP.
+// ==================================================
+
+const distDir = fileURLToPath(new URL("../dist", import.meta.url));
+const hasWebBuild = existsSync(`${distDir}/index.html`);
+
+if (hasWebBuild) {
+  app.use(express.static(distDir, {
+    setHeaders(res, filePath) {
+      // service worker & manifest harus selalu versi terbaru
+      if (/(sw\.js|manifest\.webmanifest)$/.test(filePath)) {
+        res.setHeader("Cache-Control", "no-cache");
+      } else if (/[\\/]assets[\\/]/.test(filePath)) {
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      }
+    }
+  }));
+
+  // Rute aplikasi (mis. /topik/soal-cerita) dilayani index.html.
+  app.use((req, res, next) => {
+    if (req.method !== "GET" || !req.accepts("html")) return next();
+    res.sendFile(`${distDir}/index.html`);
+  });
+}
+
+
+// ==================================================
 // PENANGANAN ERROR
 // ==================================================
 
@@ -385,7 +452,17 @@ app.listen(PORT, () => {
   console.log(
     `NalarKu AI berjalan di http://localhost:${PORT}`
   );
-  console.log("Penyedia: Tutor lokal");
-  console.log("Mode: Offline");
-  console.log("Tidak membutuhkan API key atau Ollama.");
+  console.log(
+    aiConfig.enabled
+      ? `Asisten AI aktif: ${aiConfig.provider} · model ${aiConfig.model}`
+      : "Asisten AI: tutor lokal (offline)"
+  );
+  console.log(
+    hasWebBuild
+      ? "Tampilan web disajikan dari folder dist."
+      : "Folder dist belum ada: jalankan \"npm run build\" untuk menyajikan tampilan web."
+  );
+  for (const warning of configWarnings(aiConfig)) {
+    console.warn(`Peringatan: ${warning}`);
+  }
 });

@@ -7,6 +7,7 @@
 3. **Jempol dulu.** Tombol aksi utama ada di bawah layar supaya mudah dijangkau ibu jari.
 4. **Bantuan selalu dekat, tapi tidak memaksa.** Petunjuk dan rumus dibuka lewat bottom sheet, sehingga soal tetap terlihat.
 5. **Tanpa dekorasi yang tidak bermakna.** Tidak memakai animasi selain transisi singkat (≤ 200ms) yang membantu orientasi.
+   - *Pembaruan v1.1 (permintaan pemilik proyek: tampilan lebih ceria untuk siswa):* warna dan ikon dibuat lebih meriah, tetapi **setiap warna punya makna**: satu warna per subtopik (identitas), hijau = tepat, kuning/oranye = belum tepat (tanpa merah), kuning = petunjuk. Maskot **"Si Akar"** (tanda √ berwajah, wajahnya di "dalam akar") mewakili Asisten Belajar sekaligus mengingatkan bentuk √(isi). Latar berupa kertas berpetak dengan simbol matematika samar (diam). Area soal tetap bersih. Animasi tambahan hanya perayaan < 1 detik saat jawaban tepat dan kedipan mata Si Akar; keduanya mati jika perangkat meminta *reduced motion*.
 6. **Sederhana di HP dan browser.** Satu soal per layar, maksimal 2 tombol aksi, tombol besar (≥ 44px). Tampilan sama di HP dan laptop; di laptop hanya ditambah panel bantuan di samping.
 7. **Dari mudah ke sulit.** Urutan subtopik, kartu, dan soal selalu naik tingkat kesulitannya (lihat §6a).
 8. **Coba dulu, jawaban tidak diberikan.** Saat salah, yang muncul adalah umpan balik dan petunjuk bertahap, bukan jawaban akhir (GL03, DS02).

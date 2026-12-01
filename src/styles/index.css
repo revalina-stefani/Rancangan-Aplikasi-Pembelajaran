@@ -1,20 +1,19 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Tema ceria NalarKu */
+/* Tema ceria NalarKu — berwarna, tetapi area soal tetap bersih (DESIGN.md §1) */
 :root {
   --bg: 255 248 235;
   --surface: 255 255 255;
   --line: 244 218 190;
   --text: 55 48 70;
-  --text-muted: 112 103 123;
+  --text-muted: 100 92 112;
 
-  --primary: 124 92 220;
-  --primary-soft: 235 226 255;
-  --success: 42 157 111;
-  --attention: 232 145 48;
+  --primary: 124 58 237;
+  --primary-soft: 237 233 254;
+  --success: 22 128 84;
+  --attention: 194 100 20;
 
   color-scheme: light;
 }
@@ -25,17 +24,42 @@ html {
 }
 
 body {
-  @apply bg-bg text-ink font-sans text-base antialiased;
+  @apply text-ink font-sans text-base antialiased;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: #fff8eb;
+  /* Latar "buku kotak-kotak": petak halus + simbol matematika samar.
+     Diam (tanpa animasi) dan sangat tipis supaya tidak mengganggu soal. */
+  background-color: #fffbf3;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg font-family='Arial,sans-serif' font-weight='700' opacity='0.13'%3E%3Ctext x='16' y='50' font-size='38' fill='%237c3aed'%3E√%3C/text%3E%3Ctext x='140' y='62' font-size='26' fill='%23db2777'%3Ex²%3C/text%3E%3Ctext x='84' y='132' font-size='30' fill='%230284c7'%3E×%3C/text%3E%3Ctext x='178' y='170' font-size='32' fill='%23d97706'%3E=%3C/text%3E%3Ctext x='22' y='206' font-size='26' fill='%23059669'%3E√2%3C/text%3E%3Ctext x='132' y='226' font-size='22' fill='%237c3aed'%3E4²%3C/text%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(rgb(139 92 246 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(139 92 246 / 0.08) 1px, transparent 1px);
+  background-size: 240px 240px, 24px 24px, 24px 24px;
+  background-attachment: fixed;
+}
+
+/* Si Akar berkedip sesekali (mata menutup ±0,2 detik setiap 5 detik) */
+@keyframes akar-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+.akar-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: akar-blink 5s ease-in-out infinite;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Baloo 2', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: 0.01em;
 }
 
 button {
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-button:not(:disabled):active {
+button:not(:disabled):active,
+a:active {
   transform: scale(0.97);
 }
 
@@ -44,16 +68,28 @@ button:not(:disabled):active {
   outline-offset: 3px;
 }
 
-/* Kartu materi */
-.bg-surface {
-  border-radius: 20px;
-}
-
-/* Tampilan layar kecil */
 textarea,
 input {
   max-width: 100%;
 }
+
+/* Perayaan singkat saat jawaban tepat (sekali, < 1 detik) */
+@keyframes pop-in {
+  0% { transform: scale(0.85); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(-38px) rotate(20deg); opacity: 0; }
+}
+.animate-pop { animation: pop-in 0.35s ease-out both; }
+.confetti span {
+  display: inline-block;
+  animation: float-up 0.9s ease-out 0.1s both;
+}
+.confetti span:nth-child(2) { animation-delay: 0.2s; }
+.confetti span:nth-child(3) { animation-delay: 0.3s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

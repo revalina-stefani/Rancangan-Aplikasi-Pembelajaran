@@ -29,6 +29,9 @@ Perkiraan waktu: ±8 minggu kerja paruh waktu. Sesuaikan dengan jadwal kuliah.
 - [x] Pemeriksa jawaban lokal faktor/akar, termasuk konteks sisi persegi dan seluruh langkah √20 tanpa AI, dengan tes regresi
 - [x] Integrasi backend tutor: DeepSeek terkonfigurasi dengan fallback Ollama lokal
 - [x] Proxy API Vite untuk penggunaan backend pada mode pengembangan
+- [x] Asisten Belajar (chatbot pedagogis) dengan API DeepSeek lewat backend `.env` (docs/AI-RMT.md)
+- [x] Tiga fase RMT, tangga bantuan 0–4, laporan beban 1–5, penjaga jawaban, fallback tutor lokal
+- [x] Soal latihan dipisah dari contoh (√72 contoh → √48 latihan) agar jawaban tidak terlihat di kartu materi
 - [ ] Kartu Mikro (F2)
 - [ ] Contoh Soal StepReveal (F3)
 - [ ] RadicalInput + Answer Checker + deteksi M1–M3
@@ -46,7 +49,8 @@ Perkiraan waktu: ±8 minggu kerja paruh waktu. Sesuaikan dengan jadwal kuliah.
 - [ ] Progres lokal Dexie (F12)
 - [ ] Cek Beban Paas (F11)
 - [ ] Ekspor CSV
-- [ ] PWA + offline (F12)
+- [x] PWA + offline (F12): manifest, ikon Si Akar, service worker (cache halaman & aset, /api tidak di-cache)
+- [x] Satu server menyajikan web + API; konfigurasi hosting Render (render.yaml, docs/DEPLOY.md)
 
 ## Fase 5 — Konten & Validasi (Minggu 7)
 - [ ] Konten 6 subtopik MVP sesuai CONTENT-PLAN dan CONTENT-GUIDE (termasuk pembahasan tiap soal)

@@ -1,3 +1,4 @@
+import AkarMascot from '../components/AkarMascot';
 import AppHeader from '../components/AppHeader';
 import ProgressBar from '../components/ProgressBar';
 import TopicNode from '../components/TopicNode';
@@ -20,17 +21,28 @@ export default function TopicMapPage() {
     <>
       <AppHeader />
       <main className="mx-auto max-w-screen-sm px-4 pb-10 pt-5">
-        <section aria-labelledby="map-title" className="mb-6">
-          <p className="text-sm font-semibold text-primary">{SUBJECT.grade}</p>
-          <h1 id="map-title" className="mt-0.5 text-[1.75rem] font-extrabold leading-tight">
+        <section
+          aria-labelledby="map-title"
+          className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-violet-600 via-fuchsia-600 to-orange-500 p-5 text-white shadow-lg"
+        >
+          <span className="absolute right-3 top-3 rounded-3xl bg-white/90 p-2 shadow-lg">
+            <AkarMascot size={72} />
+          </span>
+          <p className="inline-block rounded-full bg-white/25 px-3 py-0.5 text-sm font-bold">{SUBJECT.grade}</p>
+          <h1 id="map-title" className="mt-2 pr-24 text-[2rem] font-extrabold leading-tight drop-shadow">
             {SUBJECT.title}
           </h1>
-          <div className="mt-4 rounded-2xl border border-line bg-surface p-4">
-            <div className="mb-2 flex items-center justify-between text-sm">
-              <span className="font-semibold">{STR.mapHeading}</span>
-              <span className="text-muted">{STR.progressOf(doneCount, available.length)}</span>
+          <p className="mt-1 pr-24 text-sm text-white/95">{STR.mapGreeting}</p>
+          <div className="mt-4 rounded-2xl bg-white/15 p-3 backdrop-blur">
+            <div className="mb-2 flex items-center justify-between text-sm font-semibold">
+              <span>{STR.mapHeading}</span>
+              <span>
+                {'⭐'.repeat(doneCount)}
+                {'☆'.repeat(available.length - doneCount)}
+              </span>
             </div>
             <ProgressBar value={overall} label={STR.progressOf(doneCount, available.length)} />
+            <p className="mt-1 text-xs text-white/90">{STR.progressOf(doneCount, available.length)}</p>
           </div>
         </section>
 
